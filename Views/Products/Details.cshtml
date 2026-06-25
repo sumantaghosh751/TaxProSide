@@ -1,0 +1,68 @@
+@model TaxProSide.Models.TBL_MST_Product
+@{
+    ViewData["Title"] = Model.ProductName + " - Details";
+    ViewData["ActivePage"] = "Products";
+    var features = (Model.Features ?? "").Split('|');
+    var finalPrice = Model.DiscountPrice ?? Model.Price;
+}
+
+<section class="page-hero small">
+    <div class="container">
+        <div class="breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <a asp-controller="Products" asp-action="Index">Products</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>@Model.ProductName</span>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container product-detail-layout">
+        <div class="product-detail-left">
+            <div class="pd-category">@Model.Category</div>
+            <h1 class="pd-title">@Model.ProductName</h1>
+            <p class="pd-short">@Model.ShortDescription</p>
+            <div class="pd-price-block">
+                @if (Model.DiscountPrice.HasValue)
+                {
+                    <span class="pd-original">₹@Model.Price.ToString("N0")</span>
+                }
+                <span class="pd-current">₹@finalPrice.ToString("N0")</span>
+                <span class="pd-period">/ @Model.ValidityPeriod</span>
+            </div>
+            @if (Model.MaxUsers.HasValue)
+            {
+                <div class="pd-users">
+                    <i class="fas fa-users"></i>
+                    Up to @(Model.MaxUsers == 999 ? "Unlimited" : Model.MaxUsers.ToString()) Users
+                </div>
+            }
+            <div class="pd-actions">
+                <a asp-controller="Products" asp-action="Purchase" asp-route-id="@Model.ProductID" class="btn-buy-full">
+                    <i class="fas fa-shopping-cart"></i> Purchase Now
+                </a>
+                <button class="btn-outline" onclick="document.getElementById('quoteModal').classList.add('open')">
+                    <i class="fas fa-file-alt"></i> Ask for Demo
+                </button>
+            </div>
+        </div>
+        <div class="product-detail-right">
+            <h3><i class="fas fa-list-check"></i> What's Included</h3>
+            <ul class="pd-features-list">
+                @foreach (var f in features)
+                {
+                    <li><i class="fas fa-check-circle"></i> @f</li>
+                }
+            </ul>
+            <div class="pd-guarantee">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                    <strong>30-Day Money-Back Guarantee</strong>
+                    <p>Not satisfied? Get a full refund within 30 days.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

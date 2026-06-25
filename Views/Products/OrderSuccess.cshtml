@@ -1,0 +1,56 @@
+@model TaxProSide.Models.PaymentResultViewModel
+@{
+    ViewData["Title"] = "Order Confirmed";
+    Layout = "_Layout";
+}
+
+<section class="section">
+    <div class="container">
+        <div class="order-success-wrap">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>Payment Successful!</h1>
+            <p class="success-sub">@Model.Message</p>
+
+            <div class="success-details">
+                @if (!string.IsNullOrEmpty(Model.OrderNumber) && Model.OrderNumber != "N/A")
+                {
+                    <div class="success-detail-row">
+                        <span>Order Number</span>
+                        <strong>@Model.OrderNumber</strong>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.PaymentID))
+                {
+                    <div class="success-detail-row">
+                        <span>Payment ID</span>
+                        <strong>@Model.PaymentID</strong>
+                    </div>
+                }
+                @if (Model.Amount > 0)
+                {
+                    <div class="success-detail-row">
+                        <span>Amount Paid</span>
+                        <strong>₹@Model.Amount.ToString("N2")</strong>
+                    </div>
+                }
+            </div>
+
+            <div class="success-note">
+                <i class="fas fa-envelope"></i>
+                License key and activation details have been sent to your registered email address.
+                Please check your inbox (and spam folder).
+            </div>
+
+            <div class="success-actions">
+                <a asp-controller="Home" asp-action="Index" class="btn-primary">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+                <a asp-controller="Products" asp-action="Index" class="btn-outline">
+                    <i class="fas fa-box"></i> More Products
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

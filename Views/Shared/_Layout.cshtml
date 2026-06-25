@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TaxProSide Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+<header class="site-header">
+    <div class="header-top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="fas fa-phone-alt"></i> +91-98765-43210</span>
+                <span><i class="fas fa-envelope"></i> info@taxproside.com</span>
+            </div>
+            <div class="top-bar-right">
+                <span><i class="fas fa-clock"></i> Mon–Sat: 9:00 AM – 7:00 PM</span>
+                <a href="#" class="top-bar-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="top-bar-link"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <div class="container nav-inner">
+            <!-- LEFT: Logo + Company Name -->
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <div class="brand-logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+                            <rect width="48" height="48" rx="10" fill="#1a3a6b"/>
+                            <path d="M10 14h28v4H10z" fill="#f4b942"/>
+                            <path d="M22 18h4v20h-4z" fill="#ffffff"/>
+                            <path d="M14 24h8v2h-8zM26 24h8v2h-8z" fill="#7ec8e3"/>
+                            <circle cx="36" cy="12" r="5" fill="#f4b942" opacity="0.9"/>
+                            <text x="33" y="16" font-size="7" fill="#1a3a6b" font-weight="bold">₹</text>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">TaxPro<span class="brand-accent">Side</span></span>
+                        <span class="brand-tagline">TDS · TCS · Compliance</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- RIGHT: Navigation -->
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a asp-controller="Home" asp-action="Index" class="nav-link @(ViewData["ActivePage"]?.ToString() == "Home" ? "active" : "")">
+                        <i class="fas fa-home"></i> Home</a></li>
+                    <li><a asp-controller="Services" asp-action="Index" class="nav-link @(ViewData["ActivePage"]?.ToString() == "Services" ? "active" : "")">
+                        <i class="fas fa-cogs"></i> Services</a></li>
+                    <li><a asp-controller="Products" asp-action="Index" class="nav-link @(ViewData["ActivePage"]?.ToString() == "Products" ? "active" : "")">
+                        <i class="fas fa-box"></i> Products</a></li>
+                    <li><a asp-controller="About" asp-action="Index" class="nav-link @(ViewData["ActivePage"]?.ToString() == "About" ? "active" : "")">
+                        <i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li>
+                        <button class="btn-quote" id="openQuoteModal">
+                            <i class="fas fa-file-alt"></i> Get Free Quote
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- ═══════════════════════════════ MAIN CONTENT ═══════════════════════════════ -->
+<main class="main-content">
+    @RenderBody()
+</main>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="site-footer">
+    <div class="footer-main">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-brand">
+                    <span class="footer-logo-text">TaxPro<span>Side</span></span>
+                    <p>India's trusted partner for TDS/TCS compliance, return filing, and tax advisory services.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Services" asp-action="Index">Services</a></li>
+                    <li><a asp-controller="Products" asp-action="Index">Products</a></li>
+                    <li><a asp-controller="About" asp-action="Index">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="#">TDS Filing</a></li>
+                    <li><a href="#">TCS Compliance</a></li>
+                    <li><a href="#">TAN Registration</a></li>
+                    <li><a href="#">26AS Reconciliation</a></li>
+                    <li><a href="#">TDS Audit</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-map-marker-alt"></i> 123, Tax Tower, Financial District, Mumbai - 400001</li>
+                    <li><i class="fas fa-phone-alt"></i> +91-98765-43210</li>
+                    <li><i class="fas fa-envelope"></i> info@taxproside.com</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+            <!-- LEFT: Copyright -->
+            <div class="footer-copyright">
+                <span>&copy; @DateTime.Now.Year TaxProSide Solutions Pvt. Ltd. All Rights Reserved.</span>
+            </div>
+            <!-- RIGHT: Date & Time (live) -->
+            <div class="footer-datetime">
+                <i class="fas fa-calendar-alt"></i>
+                <span id="footerDate"></span>
+                &nbsp;|&nbsp;
+                <i class="fas fa-clock"></i>
+                <span id="footerTime"></span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ═══════════════════════════════ FREE QUOTE MODAL ═══════════════════════════════ -->
+<div class="modal-overlay" id="quoteModal">
+    <div class="modal-box">
+        <button class="modal-close" id="closeQuoteModal">&times;</button>
+        <div class="modal-header">
+            <div class="modal-icon"><i class="fas fa-file-signature"></i></div>
+            <h2>Get a Free Quote</h2>
+            <p>Our tax expert will respond within 24 hours</p>
+        </div>
+        <form id="freeQuoteForm" novalidate>
+            @Html.AntiForgeryToken()
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="q_FullName" name="FullName" placeholder="Your full name" required />
+                    <span class="err-msg" id="err_FullName"></span>
+                </div>
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="q_Email" name="Email" placeholder="you@company.com" required />
+                    <span class="err-msg" id="err_Email"></span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="q_Phone" name="Phone" placeholder="+91 XXXXX XXXXX" required />
+                    <span class="err-msg" id="err_Phone"></span>
+                </div>
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text" id="q_CompanyName" name="CompanyName" placeholder="Your company" required />
+                    <span class="err-msg" id="err_CompanyName"></span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Service Required *</label>
+                    <select id="q_ServiceType" name="ServiceType" required>
+                        <option value="">-- Select Service --</option>
+                        <option>TDS Filing</option>
+                        <option>TCS Compliance</option>
+                        <option>TAN Registration</option>
+                        <option>Lower Deduction Certificate</option>
+                        <option>TDS Refund Processing</option>
+                        <option>TDS Audit & Advisory</option>
+                        <option>26AS Reconciliation</option>
+                        <option>TDS on Property</option>
+                        <option>Other</option>
+                    </select>
+                    <span class="err-msg" id="err_ServiceType"></span>
+                </div>
+                <div class="form-group">
+                    <label>Annual Turnover</label>
+                    <select id="q_TurnoverRange" name="TurnoverRange">
+                        <option value="">-- Select Range --</option>
+                        <option>Below ₹10,000 Lakh</option>
+                        <option>₹10L – ₹1 Crore</option>
+                        <option>₹1 Crore – ₹10 Crore</option>
+                        <option>₹10 Crore – ₹100 Crore</option>
+                        <option>Above ₹100 Crore</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Message / Specific Requirement</label>
+                <textarea id="q_Message" name="Message" rows="3" placeholder="Describe your requirement..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit-quote" id="submitQuoteBtn">
+                <i class="fas fa-paper-plane"></i> Submit Request
+            </button>
+            <div class="form-success" id="quoteSuccess" style="display:none">
+                <i class="fas fa-check-circle"></i>
+                <span id="quoteSuccessMsg"></span>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

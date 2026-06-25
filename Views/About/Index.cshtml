@@ -1,0 +1,112 @@
+@{
+    ViewData["Title"] = "About Us";
+    ViewData["ActivePage"] = "About";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <div class="page-hero-content">
+            <div class="breadcrumb">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>About Us</span>
+            </div>
+            <h1>About TaxProSide</h1>
+            <p>India's trusted partner for TDS/TCS compliance since 2009.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Mission -->
+<section class="section">
+    <div class="container about-mission">
+        <div class="mission-text">
+            <div class="section-badge">Our Story</div>
+            <h2>Built by Tax Experts, for Businesses</h2>
+            <p>TaxProSide was founded in 2009 by a team of Chartered Accountants who saw the immense complexity and compliance burden that TDS/TCS regulations placed on Indian businesses of all sizes.</p>
+            <p>Over 15 years, we have grown from a boutique CA firm into India's leading TDS/TCS compliance platform — serving over 5,000 businesses ranging from startups to Fortune 500 companies.</p>
+            <p>Our mission is simple: <strong>make tax compliance effortless, accurate, and affordable</strong> for every Indian business.</p>
+        </div>
+        <div class="mission-stats">
+            <div class="mstat"><div class="mstat-num">15+</div><div class="mstat-label">Years of Excellence</div></div>
+            <div class="mstat"><div class="mstat-num">5,000+</div><div class="mstat-label">Businesses Served</div></div>
+            <div class="mstat"><div class="mstat-num">50,000+</div><div class="mstat-label">Returns Filed</div></div>
+            <div class="mstat"><div class="mstat-num">₹0</div><div class="mstat-label">Penalty Record</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Values -->
+<section class="section values-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">Our Values</div>
+            <h2 class="section-title">What We Stand For</h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-balance-scale"></i></div>
+                <h3>Integrity</h3>
+                <p>We handle your financial data with the highest standards of confidentiality and ethical conduct.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-bullseye"></i></div>
+                <h3>Accuracy</h3>
+                <p>Every return we file is reviewed multiple times. Zero errors, zero penalties — always.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Speed</h3>
+                <p>24-hour turnaround on all standard filings. Because your time is your most valuable asset.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-handshake"></i></div>
+                <h3>Partnership</h3>
+                <p>We are not just a service provider — we are your long-term tax compliance partner.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team -->
+<section class="section team-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">Leadership</div>
+            <h2 class="section-title">Meet Our Expert Team</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+                <h3>CA Rajesh Kumar</h3>
+                <span class="team-role">Founder & CEO</span>
+                <p>FCA with 20+ years in direct taxation, TDS compliance, and tax litigation.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+                <h3>CA Priya Sharma</h3>
+                <span class="team-role">Head of Compliance</span>
+                <p>Expert in TCS regulations, 26AS reconciliation, and TRACES operations.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+                <h3>CA Amit Patel</h3>
+                <span class="team-role">Technology Director</span>
+                <p>Bridging tax law with technology to build India's most accurate TDS software.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container cta-inner">
+        <h2>Ready to Work With Us?</h2>
+        <p>Get your first consultation absolutely free</p>
+        <div class="cta-actions">
+            <button class="btn-white" onclick="document.getElementById('quoteModal').classList.add('open')">
+                <i class="fas fa-file-alt"></i> Get Free Quote
+            </button>
+        </div>
+    </div>
+</section>

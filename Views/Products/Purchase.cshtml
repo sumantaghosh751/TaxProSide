@@ -1,0 +1,223 @@
+@model TaxProSide.Models.ProductPurchaseViewModel
+@{
+    ViewData["Title"] = "Purchase - " + Model.Product.ProductName;
+    ViewData["ActivePage"] = "Products";
+    var features = (Model.Product.Features ?? "").Split('|');
+    var finalPrice = Model.Product.DiscountPrice ?? Model.Product.Price;
+    var gst = Math.Round(finalPrice * 0.18m, 2);
+    var total = finalPrice + gst;
+}
+
+<section class="page-hero small">
+    <div class="container">
+        <div class="breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <a asp-controller="Products" asp-action="Index">Products</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Purchase</span>
+        </div>
+        <h1>Complete Your Purchase</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container purchase-layout">
+        <!-- Order Summary (left) -->
+        <div class="order-summary">
+            <div class="summary-header"><i class="fas fa-receipt"></i> Order Summary</div>
+            <div class="summary-product">
+                <div class="sp-icon"><i class="fas fa-box-open"></i></div>
+                <div class="sp-info">
+                    <h3>@Model.Product.ProductName</h3>
+                    <span class="sp-category">@Model.Product.Category</span>
+                    <span class="sp-validity"><i class="fas fa-calendar-check"></i> @Model.Product.ValidityPeriod</span>
+                </div>
+            </div>
+            <ul class="summary-features">
+                @foreach (var f in features)
+                {
+                    <li><i class="fas fa-check-circle"></i> @f</li>
+                }
+            </ul>
+            <div class="summary-breakdown">
+                <div class="breakdown-row">
+                    <span>Base Price</span>
+                    <span>₹@finalPrice.ToString("N2")</span>
+                </div>
+                <div class="breakdown-row">
+                    <span>GST (18%)</span>
+                    <span>₹@gst.ToString("N2")</span>
+                </div>
+                <div class="breakdown-row total">
+                    <span>Total Amount</span>
+                    <span>₹@total.ToString("N2")</span>
+                </div>
+            </div>
+            <div class="summary-secure">
+                <i class="fas fa-lock"></i> 100% Secure Payment
+                <div class="payment-icons">
+                    <span>VISA</span><span>MC</span><span>UPI</span><span>Net</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Billing Form (right) -->
+        <div class="billing-form-wrap">
+            <div class="billing-form-header">
+                <h2><i class="fas fa-user-circle"></i> Billing Details</h2>
+                <p>Please fill in your details to proceed with payment</p>
+            </div>
+            <form id="purchaseForm" novalidate>
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="productId" value="@Model.Product.ProductID" />
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="CustomerName" placeholder="Your full name" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="CustomerEmail" placeholder="email@company.com" required />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="CustomerPhone" placeholder="+91 XXXXX XXXXX" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" id="CompanyName" placeholder="Your company name" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>GSTIN</label>
+                        <input type="text" id="GSTIN" placeholder="22AAAAA0000A1Z5" maxlength="15" />
+                    </div>
+                    <div class="form-group">
+                        <label>Billing Address</label>
+                        <input type="text" id="BillingAddress" placeholder="City, State" />
+                    </div>
+                </div>
+
+                <div class="payment-note">
+                    <i class="fas fa-info-circle"></i>
+                    You will be redirected to the Razorpay secure payment gateway.
+                    After successful payment, license details will be sent to your email.
+                </div>
+
+                <button type="button" class="btn-proceed-payment" id="proceedPaymentBtn">
+                    <i class="fas fa-credit-card"></i>
+                    Pay ₹@total.ToString("N2") Securely
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.getElementById('proceedPaymentBtn').addEventListener('click', async function () {
+    // Basic validation
+    const name = document.getElementById('CustomerName').value.trim();
+    const email = document.getElementById('CustomerEmail').value.trim();
+    const phone = document.getElementById('CustomerPhone').value.trim();
+    if (!name || !email || !phone) {
+        alert('Please fill in Name, Email, and Phone to continue.');
+        return;
+    }
+
+    this.disabled = true;
+    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+    const orderData = {
+        productID: parseInt(document.getElementById('productId').value),
+        customerName: name,
+        customerEmail: email,
+        customerPhone: phone,
+        companyName: document.getElementById('CompanyName').value.trim(),
+        gstin: document.getElementById('GSTIN').value.trim(),
+        billingAddress: document.getElementById('BillingAddress').value.trim()
+    };
+
+    try {
+        const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+        const response = await fetch('/Products/CreateOrder', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'RequestVerificationToken': token || ''
+            },
+            body: JSON.stringify(orderData)
+        });
+
+        const result = await response.json();
+        if (!result.success) {
+            alert(result.message || 'Error creating order.');
+            resetBtn();
+            return;
+        }
+
+        // Razorpay options
+        const options = {
+            key: result.razorpayKeyId || 'rzp_test_demo',
+            amount: result.amount,
+            currency: result.currency,
+            name: 'TaxProSide Solutions',
+            description: result.productName,
+            order_id: result.gatewayOrderId,
+            prefill: {
+                name: result.customerName,
+                email: result.customerEmail,
+                contact: result.customerPhone
+            },
+            theme: { color: '#1a3a6b' },
+            handler: async function (response) {
+                const payResponse = await fetch('/Products/PaymentSuccess', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        orderNumber: result.orderNumber,
+                        razorpayPaymentId: response.razorpay_payment_id,
+                        razorpayOrderId: response.razorpay_order_id,
+                        razorpaySignature: response.razorpay_signature,
+                        amount: result.amount / 100
+                    })
+                });
+                const payResult = await payResponse.json();
+                if (payResult.success) {
+                    window.location.href = payResult.redirectUrl;
+                } else {
+                    alert('Payment done but update failed. Please contact support with Order: ' + result.orderNumber);
+                }
+            },
+            modal: {
+                ondismiss: function () { resetBtn(); }
+            }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.on('payment.failed', function (response) {
+            alert('Payment failed: ' + response.error.description);
+            resetBtn();
+        });
+        rzp.open();
+
+    } catch (err) {
+        console.error(err);
+        alert('Something went wrong. Please try again.');
+        resetBtn();
+    }
+
+    function resetBtn() {
+        const btn = document.getElementById('proceedPaymentBtn');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-credit-card"></i> Pay ₹@total.ToString("N2") Securely';
+    }
+});
+</script>
+}

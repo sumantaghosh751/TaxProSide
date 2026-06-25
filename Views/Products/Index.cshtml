@@ -1,0 +1,100 @@
+@model List<TaxProSide.Models.TBL_MST_Product>
+@{
+    ViewData["Title"] = "Products";
+    ViewData["ActivePage"] = "Products";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <div class="page-hero-content">
+            <div class="breadcrumb">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Products</span>
+            </div>
+            <h1>TDS/TCS Software Plans</h1>
+            <p>Choose the perfect plan for your business. All plans include expert support and zero-penalty guarantee.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Filter Tabs -->
+        <div class="product-tabs">
+            <button class="tab-btn active" data-filter="all">All Products</button>
+            <button class="tab-btn" data-filter="TDS Software">TDS Software</button>
+            <button class="tab-btn" data-filter="Consultancy">Consultancy</button>
+        </div>
+
+        <div class="all-products-grid">
+            @foreach (var prod in Model)
+            {
+                var features = (prod.Features ?? "").Split('|');
+                var savings = prod.DiscountPrice.HasValue ? (int)(prod.Price - prod.DiscountPrice.Value) : 0;
+                <div class="product-full-card" data-category="@prod.Category">
+                    @if (savings > 0)
+                    {
+                        <div class="savings-badge">Save ₹@savings.ToString("N0")</div>
+                    }
+                    <div class="pfc-header">
+                        <div class="pfc-icon"><i class="fas fa-box-open"></i></div>
+                        <div class="pfc-category">@prod.Category</div>
+                        <h3>@prod.ProductName</h3>
+                        <p>@prod.ShortDescription</p>
+                    </div>
+                    <div class="pfc-price">
+                        @if (prod.DiscountPrice.HasValue)
+                        {
+                            <span class="old-price">₹@prod.Price.ToString("N0")</span>
+                        }
+                        <span class="new-price">₹@((prod.DiscountPrice ?? prod.Price).ToString("N0"))</span>
+                        <span class="period">/ @prod.ValidityPeriod</span>
+                    </div>
+                    @if (prod.MaxUsers.HasValue)
+                    {
+                        <div class="pfc-users">
+                            <i class="fas fa-users"></i>
+                            Up to @(prod.MaxUsers == 999 ? "Unlimited" : prod.MaxUsers.ToString()) Users
+                        </div>
+                    }
+                    <ul class="pfc-features">
+                        @foreach (var f in features)
+                        {
+                            <li><i class="fas fa-check-circle"></i> @f</li>
+                        }
+                    </ul>
+                    <div class="pfc-actions">
+                        <a asp-controller="Products" asp-action="Purchase" asp-route-id="@prod.ProductID" class="btn-buy-full">
+                            <i class="fas fa-shopping-cart"></i> Purchase Now
+                        </a>
+                        <a asp-controller="Products" asp-action="Details" asp-route-id="@prod.ProductID" class="btn-details-full">
+                            <i class="fas fa-info-circle"></i> Full Details
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- GST Note -->
+<div class="container gst-note">
+    <i class="fas fa-info-circle"></i>
+    All prices are exclusive of GST (18%). GST will be added at checkout.
+</div>
+
+@section Scripts {
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+        document.querySelectorAll('.product-full-card').forEach(card => {
+            card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+        });
+    });
+});
+</script>
+}

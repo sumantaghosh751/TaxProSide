@@ -1,0 +1,239 @@
+@model TaxProSide.Models.HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+    ViewData["ActivePage"] = "Home";
+}
+
+<!-- ══ HERO SECTION ══ -->
+<section class="hero-section">
+    <div class="hero-bg-pattern"></div>
+    <div class="container hero-content">
+        <div class="hero-text">
+            <div class="hero-badge"><i class="fas fa-award"></i> India's #1 TDS/TCS Compliance Partner</div>
+            <h1 class="hero-title">
+                Simplify Your<br>
+                <span class="gradient-text">TDS & TCS</span><br>
+                Compliance
+            </h1>
+            <p class="hero-desc">Expert filing, advisory, and software solutions for businesses of all sizes. Stay compliant, avoid penalties, and focus on growing your business.</p>
+            <div class="hero-actions">
+                <button class="btn-primary" id="openQuoteModal">
+                    <i class="fas fa-file-alt"></i> Get Free Quote
+                </button>
+                <a asp-controller="Products" asp-action="Index" class="btn-outline">
+                    <i class="fas fa-box-open"></i> View Products
+                </a>
+            </div>
+            <div class="hero-trust">
+                <div class="trust-item"><i class="fas fa-users"></i><span>5,000+ Clients</span></div>
+                <div class="trust-item"><i class="fas fa-file-check"></i><span>50,000+ Returns Filed</span></div>
+                <div class="trust-item"><i class="fas fa-star"></i><span>4.9 / 5 Rating</span></div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card-stack">
+                <div class="stat-card card-1">
+                    <div class="card-icon blue"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <div><strong>₹0 Penalty</strong><br><small>Guaranteed Compliance</small></div>
+                </div>
+                <div class="stat-card card-2">
+                    <div class="card-icon green"><i class="fas fa-shield-check"></i></div>
+                    <div><strong>100% Accurate</strong><br><small>Zero Error Filing</small></div>
+                </div>
+                <div class="stat-card card-3">
+                    <div class="card-icon orange"><i class="fas fa-clock"></i></div>
+                    <div><strong>24-Hr Turnaround</strong><br><small>Fast Processing</small></div>
+                </div>
+                <div class="hero-chart">
+                    <div class="chart-title">TDS Compliance Rate</div>
+                    <div class="chart-bar-wrap">
+                        <div class="chart-bar" style="height:60%;background:#f4b942"></div>
+                        <div class="chart-bar" style="height:75%;background:#3b82f6"></div>
+                        <div class="chart-bar" style="height:90%;background:#10b981"></div>
+                        <div class="chart-bar" style="height:100%;background:#1a3a6b"></div>
+                    </div>
+                    <div class="chart-label">Q1 → Q4 2024</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ STATS STRIP ══ -->
+<section class="stats-strip">
+    <div class="container stats-grid">
+        <div class="stat-item">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">5,000+</div>
+            <div class="stat-label">Happy Clients</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">50,000+</div>
+            <div class="stat-label">Returns Filed</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">₹0</div>
+            <div class="stat-label">Penalties Incurred</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">99.9%</div>
+            <div class="stat-label">Accuracy Rate</div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ SERVICES SECTION ══ -->
+<section class="section services-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">What We Offer</div>
+            <h2 class="section-title">Our TDS / TCS Services</h2>
+            <p class="section-sub">Comprehensive tax compliance solutions tailored to your business needs</p>
+        </div>
+        <div class="services-grid">
+            @foreach (var svc in Model.Services.Take(6))
+            {
+                <div class="service-card @svc.ColorClass">
+                    <div class="service-icon">
+                        <i class="@svc.IconClass"></i>
+                    </div>
+                    <h3>@svc.ServiceName</h3>
+                    <p>@svc.Description</p>
+                    <a asp-controller="Services" asp-action="Index" class="service-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            }
+        </div>
+        <div class="section-action">
+            <a asp-controller="Services" asp-action="Index" class="btn-primary">
+                View All Services <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ══ PRODUCTS SECTION ══ -->
+<section class="section products-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">Software & Plans</div>
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-sub">Powerful TDS/TCS software solutions — choose the plan that fits your business</p>
+        </div>
+        <div class="products-grid">
+            @foreach (var prod in Model.FeaturedProducts)
+            {
+                var features = (prod.Features ?? "").Split('|');
+                bool isPopular = prod.Price == Model.FeaturedProducts.Min(p => p.DiscountPrice ?? p.Price) == false
+                                  && Model.FeaturedProducts.Count > 1
+                                  && prod == Model.FeaturedProducts.Skip(1).FirstOrDefault();
+                <div class="product-card @(isPopular ? "popular" : "")">
+                    @if (isPopular)
+                    {
+                        <div class="popular-badge">Most Popular</div>
+                    }
+                    <div class="product-header">
+                        <div class="product-category">@prod.Category</div>
+                        <h3>@prod.ProductName</h3>
+                        <p>@prod.ShortDescription</p>
+                    </div>
+                    <div class="product-price">
+                        @if (prod.DiscountPrice.HasValue)
+                        {
+                            <span class="price-original">₹@prod.Price.ToString("N0")</span>
+                        }
+                        <span class="price-current">₹@((prod.DiscountPrice ?? prod.Price).ToString("N0"))</span>
+                        <span class="price-period">/ @prod.ValidityPeriod</span>
+                    </div>
+                    <ul class="product-features">
+                        @foreach (var f in features.Take(5))
+                        {
+                            <li><i class="fas fa-check-circle"></i> @f</li>
+                        }
+                    </ul>
+                    <div class="product-actions">
+                        <a asp-controller="Products" asp-action="Purchase" asp-route-id="@prod.ProductID" class="btn-buy">
+                            <i class="fas fa-shopping-cart"></i> Buy Now
+                        </a>
+                        <a asp-controller="Products" asp-action="Details" asp-route-id="@prod.ProductID" class="btn-details">
+                            Details
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="section-action">
+            <a asp-controller="Products" asp-action="Index" class="btn-outline">
+                View All Products <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ══ WHY US SECTION ══ -->
+<section class="section whyus-section">
+    <div class="container whyus-inner">
+        <div class="whyus-text">
+            <div class="section-badge">Why TaxProSide?</div>
+            <h2 class="section-title">Trusted by 5,000+ Businesses Across India</h2>
+            <p>We combine deep expertise in Indian tax law with cutting-edge technology to deliver fast, accurate, and affordable TDS/TCS compliance solutions.</p>
+            <div class="why-points">
+                <div class="why-point"><i class="fas fa-user-tie"></i><div><strong>Expert CA Team</strong><p>Qualified Chartered Accountants with 15+ years in TDS/TCS</p></div></div>
+                <div class="why-point"><i class="fas fa-lock"></i><div><strong>100% Secure</strong><p>Bank-grade encryption for all your financial data</p></div></div>
+                <div class="why-point"><i class="fas fa-bolt"></i><div><strong>Lightning Fast</strong><p>Returns filed within 24 hours of document submission</p></div></div>
+                <div class="why-point"><i class="fas fa-headset"></i><div><strong>Dedicated Support</strong><p>Personal relationship manager for every client</p></div></div>
+            </div>
+            <button class="btn-primary" id="openQuoteModal2">Get Started Today <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="whyus-image">
+            <div class="whyus-card-big">
+                <div class="compliance-score">
+                    <div class="score-ring">
+                        <svg viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#f4b942" stroke-width="10"
+                                    stroke-dasharray="314" stroke-dashoffset="31" stroke-linecap="round"
+                                    transform="rotate(-90 60 60)"/>
+                        </svg>
+                        <div class="score-text"><span>99%</span><small>Compliance</small></div>
+                    </div>
+                </div>
+                <div class="mini-stats">
+                    <div class="mini-stat"><i class="fas fa-file-check"></i><span>On-time Filing</span><strong>100%</strong></div>
+                    <div class="mini-stat"><i class="fas fa-exclamation-triangle"></i><span>Penalties</span><strong>₹0</strong></div>
+                    <div class="mini-stat"><i class="fas fa-smile"></i><span>Satisfaction</span><strong>4.9★</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ CTA SECTION ══ -->
+<section class="cta-section">
+    <div class="container cta-inner">
+        <h2>Ready to Simplify Your Tax Compliance?</h2>
+        <p>Join 5,000+ businesses who trust TaxProSide for their TDS/TCS needs</p>
+        <div class="cta-actions">
+            <button class="btn-white" id="openQuoteModal3">
+                <i class="fas fa-file-alt"></i> Get Free Quote
+            </button>
+            <a asp-controller="Products" asp-action="Index" class="btn-outline-white">
+                <i class="fas fa-box"></i> Browse Plans
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+    // Multiple quote modal triggers on homepage
+    ['openQuoteModal2','openQuoteModal3'].forEach(id => {
+        const el = document.getElementById(id);
+        if(el) el.addEventListener('click', () => document.getElementById('quoteModal').classList.add('open'));
+    });
+</script>
+}
